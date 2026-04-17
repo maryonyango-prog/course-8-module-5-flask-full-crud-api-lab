@@ -26,7 +26,12 @@ def create_event():
     # TODO: Task 3 - Implement the Loop and Process Each Element
 
     # TODO: Task 4 - Return and Handle Results
-    pass
+    data = request.get_json()
+    new_id = events[-1].id + 1 if events else 1
+    new_event = Event(new_id, data['title'])
+    
+    events.append(new_event)
+    return jsonify(new_event.to_dict()), 201
 
 # TODO: Task 1 - Define the Problem
 # Update the title of an existing event
@@ -37,7 +42,13 @@ def update_event(event_id):
     # TODO: Task 3 - Implement the Loop and Process Each Element
 
     # TODO: Task 4 - Return and Handle Results
-    pass
+    data = request.get_json()
+    for event in events:
+        if event.id == event_id:
+            event.title = data['title']
+            return jsonify(event.to_dict()), 200
+            
+    return jsonify({"error": "Event not found"}), 404
 
 # TODO: Task 1 - Define the Problem
 # Remove an event from the list
@@ -48,7 +59,12 @@ def delete_event(event_id):
     # TODO: Task 3 - Implement the Loop and Process Each Element
 
     # TODO: Task 4 - Return and Handle Results
-    pass
+    for event in events:
+        if event.id == id:
+            events.remove(event)
+            return jsonify({"message": "Event removed"}), 200
+            
+    return jsonify({"error": "Event not found"}), 404
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
