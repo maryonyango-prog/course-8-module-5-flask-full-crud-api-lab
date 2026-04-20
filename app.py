@@ -60,9 +60,9 @@ def delete_event(event_id):
 
     # TODO: Task 4 - Return and Handle Results
     for event in events:
-        if event.id == id:
+        if event.id == event_id:
             events.remove(event)
-            return jsonify({"message": "Event removed"}), 200
+            return jsonify({"message": "Event removed"}), 204
             
     return jsonify({"error": "Event not found"}), 404
 

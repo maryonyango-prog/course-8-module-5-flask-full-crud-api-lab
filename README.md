@@ -171,3 +171,9 @@ After completing this lab, you will:
 ✅ Return proper HTTP status codes and structured responses  
 
 This is a critical step in your backend developer journey. Next up: persistent databases!
+
+POST /events: Adds a new event.
+
+PATCH /events/<id>: Updates the title of an event.
+
+DELETE /events/<id>: Removes an event.
